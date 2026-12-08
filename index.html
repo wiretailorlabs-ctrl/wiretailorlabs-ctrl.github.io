@@ -1,15 +1,267 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Time and Money</title>
-    <meta http-equiv="refresh" content="0; url=https://sites.google.com/view/time-and-money-app/%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0">
-    <script>
-        window.location.replace("https://sites.google.com/view/time-and-money-app/%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0");
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WireTailor Labs — Mobile Apps & Games</title>
+  <style>
+    :root {
+      --bg: #140f0c;
+      --card: #211813;
+      --border: #4a3525;
+      --gold: #e5b242;
+      --gold-hover: #f3c458;
+      --text: #f5ebd6;
+      --muted: #bfa98e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #241913 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      background: rgba(20, 15, 12, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(229, 178, 66, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(229, 178, 66, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #140f0c;
+    }
+    .btn-primary:hover { background: var(--gold-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(229, 178, 66, 0.12); }
+    .support-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .support-box h2 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+    .support-box p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #140f0c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 96px; resize: vertical; margin-bottom: 14px; }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
 </head>
 <body>
-    <p>Если перенаправление не произошло автоматически, <a href="https://sites.google.com/view/time-and-money-app/%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0">нажмите здесь</a>.</p>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">WireTailor Labs</a>
+      <nav class="nav-links">
+        <a href="#apps">Apps & Games</a>
+        <a href="checkers3d-privacy.html">Privacy Policy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>WireTailor Labs</h1>
+      <p>Independent studio crafting thoughtful mobile games and practical productivity tools for Android and iOS.</p>
+    </section>
+
+    <section id="apps" class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">3D Board Game • Online & Offline</span>
+          <h2>Checkers 3D (Шашки 3D)</h2>
+          <p>Classic 8×8 Russian Checkers in 3D with flying kings, mandatory captures, adaptive AI opponent, online rating leagues (Elo), and 5 interface languages (EN, RU, UA, PT, PL).</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.wiretailorlabs.checkers3d" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn btn-outline" href="checkers3d-privacy.html">Privacy Policy</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Finance & Shift Tracker</span>
+          <h2>Time & Money</h2>
+          <p>Smart work-shift calendar, multi-currency wallet, employer debt tracking, and one-tap Excel (.xlsx) & PDF reporting across 16 languages.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/developer?id=WireTailor+Labs" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn btn-outline" href="#support">Support</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="support" class="support-box">
+      <h2>Support & Feedback / Обратная связь</h2>
+      <p>Have a question, bug report, or account deletion request? Send us a message or email directly at <a href="mailto:abikc100@gmail.com" style="color:var(--gold);">abikc100@gmail.com</a>.</p>
+      <form onsubmit="sendMail(event)">
+        <div class="form-row">
+          <select id="appSelect">
+            <option value="Checkers 3D">Checkers 3D (Шашки 3D)</option>
+            <option value="Time & Money">Time & Money</option>
+          </select>
+          <input type="text" id="userName" placeholder="Your Name / Ваше имя" required>
+        </div>
+        <textarea id="userMsg" placeholder="Describe your question or feedback / Опишите ваш вопрос..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message / Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 WireTailor Labs. All rights reserved. • <a href="checkers3d-privacy.html">Checkers 3D Privacy Policy</a>
+  </footer>
+
+  <script>
+    function sendMail(e) {
+      e.preventDefault();
+      const app = document.getElementById('appSelect').value;
+      const name = document.getElementById('userName').value.trim();
+      const msg = document.getElementById('userMsg').value.trim();
+      const subject = encodeURIComponent('[' + app + '] Support Request from ' + name);
+      const body = encodeURIComponent(msg + '\n\n---\nFrom: ' + name);
+      window.location.href = 'mailto:abikc100@gmail.com?subject=' + subject + '&body=' + body;
+    }
+  </script>
 </body>
 </html>
